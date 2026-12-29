@@ -12,10 +12,10 @@ Done when:
 
 ### Access
 
-1. `GET /docs` opens a Swagger UI page.
+1. `GET /docs` opens a Swagger UI page: it redirects (`301`) to `/docs/`, which serves the page.
 2. `GET /docs/openapi.yaml` returns the OpenAPI description, stored in the repository as `docs/openapi.yaml`. YAML is the only format.
 3. Both answer without a session cookie, in every environment (`development`, `test`, `production`).
-4. Any path under `/docs` that the docs page does not use answers the usual `404 Route not found`.
+4. Any path under `/docs` that does not exist answers the usual `404 Route not found`, for any HTTP method and at any depth. The standard static files of Swagger UI (styles, scripts, icons and the like) may be reachable under `/docs/`.
 5. The description and the Swagger UI page are in English.
 
 ### Coverage
@@ -58,6 +58,9 @@ Done when:
 - **Logout without a session**: `POST /auth/logout` answers `204`; the description says that no session is required.
 - **Unknown fields in a body**: answer `400`; the description says that each body rejects unknown fields (rule 9 for updates; current behavior for the other bodies).
 - **`PATCH` with an empty body**: answers `400`; the description says that an update needs at least one field (rule 9).
+- **JSON body that cannot be parsed**: answers `400` on every endpoint, even on endpoints that take no body. The description says this once, in the general part, and not under each endpoint.
+- **Body too large, unsupported charset or content encoding**: on every endpoint, a JSON body over 100 KB answers `413 request entity too large`; an unsupported charset answers `415 unsupported charset "<CHARSET>"`; an unsupported `Content-Encoding` answers `415 unsupported content encoding "<encoding>"`. The general part of the description says that every endpoint can answer them. Each is described once as a common response and referenced by the endpoints that take a JSON body.
+- **Missing body or a body that is not an object**: an endpoint that takes a body answers `400` with the message under `errors.body`; its `400` description lists this case.
 
 ## Out of scope
 
