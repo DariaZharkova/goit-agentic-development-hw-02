@@ -6,6 +6,7 @@ REST API for a personal media list. Express 5, Prisma 7 on SQLite, Zod 4. Node r
 
 - `PRD.md`: product scope and business rules. Read it before you change behavior of `/auth` or `/media`, add a feature, or touch a rule listed there as open.
 - `ROADMAP.md`: planned tasks in priority order. Read it when you pick the next task.
+- `specs/`: one spec per feature. Read the feature's spec before you implement, change or review that feature.
 
 ## Reuse before you write
 
